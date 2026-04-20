@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Joshi</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    overflow:hidden;
+}
+
+.screen{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+.active{display:flex}
+
+/* 💡 Neon */
+#neon{
+    font-size:60px;
+    text-shadow:0 0 10px pink,0 0 20px cyan;
+    animation:flicker 1.5s infinite;
+}
+@keyframes flicker{
+    50%{opacity:0.5;}
+}
+
+/* 🎈 floating */
+.float{
+    position:absolute;
+    font-size:30px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-100vh);}
+}
+
+/* 📸 */
+#slide{
+    width:260px;
+    border-radius:15px;
+    opacity:0;
+    transform:translateX(-200px);
+    transition:1.5s;
+}
+
+/* 🎂 */
+#cake{
+    font-size:90px;
+    animation:jump 1s infinite;
+}
+@keyframes jump{
+    50%{transform:translateY(-60px);}
+}
+
+/* 💌 */
+#card{
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:15px;
+    width:80%;
+    max-width:300px;
+}
+
+/* 🎆 */
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:yellow;
+    border-radius:50%;
+    animation:boom 1s forwards;
+}
+@keyframes boom{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+/* ✨ Text Slide */
+#textSlide{
+    font-size:26px;
+    margin-bottom:15px;
+    transition:0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎉 START -->
+<div id="start" class="screen active">
+    <h1 id="neon">JOSHI</h1>
+    <h2>🎉 Happy Birthday Joshi 🎉</h2>
+    <button onclick="go('game'); startGame()">Start 🎁</button>
+</div>
+
+<!-- 🎮 GAME -->
+<div id="game" class="screen">
+    <h2>🎮 Tap 5 Balloons 🎈</h2>
+</div>
+
+<!-- 🔐 LOCK -->
+<div id="lock" class="screen">
+    <h2>🔐 Enter Code</h2>
+    <input type="password" id="pass">
+    <button onclick="check()">Unlock</button>
+</div>
+
+<!-- 📸 GALLERY -->
+<div id="gallery" class="screen">
+    <h2 id="textSlide">🎉 Happy Birthday Joshi... 🎉</h2>
+    <img id="slide" src="">
+    <button onclick="go('final')">Final Surprise 🎁</button>
+</div>
+
+<!-- 🎂 FINAL -->
+<div id="final" class="screen">
+    <div id="cake" onclick="cutCake()">🎂</div>
+    <h1>🎉 Happy Birthday Joshi... 🎉</h1>
+
+    <div id="card">
+        💌 Dear Joshi,<br><br>
+        You are truly special 💖<br>
+        Keep smiling always 😊<br><br>
+        🎉 Happy Birthday! 🎂
+
+May your day be filled with joy, love, and God’s abundant blessings. May He guide your steps, strengthen your heart, and grant you success in everything you do. Stay blessed and keep shining! ✨
+
+"The Lord bless you and keep you;
+the Lord make His face shine on you
+and be gracious to you;
+the Lord turn His face toward you
+and give you peace."<br>
+wishes from benny and sharon
+
+    </div>
+</div>
+
+<!-- 🎶 MUSIC -->
+<audio autoplay loop>
+<source src="audio.mp3">
+</audio>
+
+<script>
+
+/* SCREEN SWITCH */
+function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    if(id==="gallery"){
+        startSlide();
+        startTextSlide();
+    }
+
+    if(id==="final"){
+        fireworks();
+        confetti();
+        speakWish();
+        flyingText();
+    }
+}
+
+/* 🎮 GAME */
+let score=0;
+function startGame(){
+    for(let i=0;i<5;i++){
+        let b=document.createElement("div");
+        b.innerHTML="🎈";
+        b.style.position="absolute";
+        b.style.left=Math.random()*90+"vw";
+        b.style.top=Math.random()*90+"vh";
+        b.style.fontSize="40px";
+
+        b.onclick=()=>{
+            b.remove();
+            score++;
+            if(score===5) go("lock");
+        };
+
+        document.body.appendChild(b);
+    }
+}
+
+/* 🔐 PASSWORD */
+function check(){
+    if(document.getElementById("pass").value==="joshi"){
+        go("gallery");
+    } else alert("Wrong 😜");
+}
+
+/* 📸 SLIDESHOW */
+let imgs=[
+"joshi1.jpg",
+"joshi2.jpg",
+"joshi3.jpg"
+];
+let i=0;
+
+function startSlide(){
+    let s=document.getElementById("slide");
+    s.src=imgs[0];
+    setTimeout(()=>{s.style.opacity=1; s.style.transform="translateX(0)";},200);
+
+    setInterval(()=>{
+        i=(i+1)%imgs.length;
+        s.style.opacity=0;
+        setTimeout(()=>{
+            s.src=imgs[i];
+            s.style.opacity=1;
+        },500);
+    },2000);
+}
+
+/* ✨ TEXT SLIDE */
+let texts=[
+"🎉 Happy Birthday Joshi 🎉",
+"💖 You Are Special 💖",
+"🎂 Enjoy Your Day 🎂",
+"✨ Stay Happy ✨"
+];
+let t=0;
+
+function startTextSlide(){
+    let el=document.getElementById("textSlide");
+
+    setInterval(()=>{
+        el.style.opacity=0;
+        setTimeout(()=>{
+            t=(t+1)%texts.length;
+            el.innerHTML=texts[t];
+            el.style.opacity=1;
+        },500);
+    },2000);
+}
+
+/* 🎤 VOICE */
+function speakWish(){
+    let msg=new SpeechSynthesisUtterance("Happy Birthday Joshi");
+    speechSynthesis.speak(msg);
+}
+
+/* 🎆 FIREWORKS */
+function fireworks(){
+    for(let i=0;i<60;i++){
+        let f=document.createElement("div");
+        f.className="fire";
+        f.style.left="50%";
+        f.style.top="50%";
+        f.style.setProperty('--x',(Math.random()*300-150)+"px");
+        f.style.setProperty('--y',(Math.random()*300-150)+"px");
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+/* 🎊 CONFETTI */
+function confetti(){
+    for(let i=0;i<120;i++){
+        let c=document.createElement("div");
+        c.style.position="absolute";
+        c.style.width="6px";
+        c.style.height="6px";
+        c.style.background="hsl("+Math.random()*360+",100%,50%)";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top=Math.random()*100+"vh";
+        document.body.appendChild(c);
+    }
+}
+
+/* ✨ FLYING TEXT */
+function flyingText(){
+    setInterval(()=>{
+        let t=document.createElement("div");
+        t.innerHTML="Happy Birthday Joshi";
+        t.style.position="absolute";
+        t.style.left=Math.random()*100+"vw";
+        t.style.top=Math.random()*100+"vh";
+        t.style.color="hsl("+Math.random()*360+",100%,70%)";
+
+        let x=(Math.random()*400-200);
+        let y=(Math.random()*400-200);
+
+        t.style.transition="2s";
+        document.body.appendChild(t);
+
+        setTimeout(()=>{
+            t.style.transform=`translate(${x}px,${y}px)`;
+            t.style.opacity=0;
+        },100);
+
+        setTimeout(()=>t.remove(),2000);
+    },300);
+}
+
+/* 🎂 CAKE CUT */
+function cutCake(){
+    document.getElementById("cake").innerHTML="🍰";
+    alert("Cake Cut 🎉 Happy Birthday Joshi 💖");
+}
+
+</script>
+
+</body>
+</html>
